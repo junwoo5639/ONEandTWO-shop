@@ -1,0 +1,35 @@
+# 🌟 ONE & TWO Official Website (Designed for the Next Step)
+
+**일상생활 속 혁신 제품을 만드는 ONE & TWO 공식 웹사이트입니다.**
+
+## 💡 프로젝트 개요 (Overview)
+
+이 저장소는 ONE & TWO의 제품을 소개하고 판매하기 위한 정식 웹사이트의 소스 코드를 담고 있습니다.
+
+* **슬로건:** Designed for the Next Step
+* **주요 기능:** 제품 목록 표시, 메인 배너 홍보, 모바일 반응형 지원
+* **배포 주소 (Live URL):** [여기에 사장님의 GitHub Pages 주소를 넣으세요]
+
+## 🛠️ 기술 스택 (Tech Stack)
+
+이 웹사이트는 정적(Static) 사이트로 제작되었으며, 빠른 로딩 속도와 안정성을 갖추고 있습니다.
+
+* HTML5 (구조)
+* CSS3 (디자인 및 스타일)
+* JavaScript (간단한 인터랙션 및 관리자 시뮬레이션 기능)
+
+## 📌 파일 구조 (File Structure)
+
+| 파일명 | 역할 |
+| :--- | :--- |
+| `index.html` | 웹사이트의 메인 페이지 파일 (모든 HTML/CSS/JS 포함) |
+| `logo.png` | ONE & TWO 공식 로고 이미지 파일 |
+| `README.md` | 이 프로젝트에 대한 설명 파일 |
+
+## ⚙️ 로컬 환경에서 실행하는 방법
+
+1.  `index.html`과 `logo.png` 파일을 같은 폴더에 다운로드합니다.
+2.  `index.html` 파일을 웹 브라우저(Chrome/Safari)로 엽니다.
+
+---
+© 2025 ONE & TWO All rights reserved.
