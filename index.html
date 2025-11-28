@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONE & TWO | oneandtwo25</title>
+    <style>
+        /* [1. 기본 설정 - 나이키/스투시 감성의 폰트와 리셋] */
+        :root {
+            --black: #111;
+            --white: #fff;
+            --gray: #f4f4f4;
+            --accent: #333; /* 짙은 회색 강조 */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* 깔끔한 산세리프 */
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: var(--black); }
+        ul { list-style: none; }
+
+        /* [2. 헤더 & 네비게이션 - 미니멀리즘] */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            z-index: 1000;
+        }
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* 로고 이미지 스타일 */
+        .logo img {
+            width: 50px; 
+            height: auto;
+        }
+        nav ul { display: flex; gap: 30px; }
+        nav a { 
+            font-weight: 700; 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #888; }
+
+        /* [3. 메인 배너 (Hero Section) - 슬로건 강조] */
+        .hero {
+            height: 80vh;
+            background-color: var(--black);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 배경에 옅은 패턴이나 이미지를 넣을 수 있음 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #000, #222); /* 고급스러운 그라데이션 */
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+        .btn {
+            padding: 15px 40px;
+            background-color: var(--white);
+            color: var(--black);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #ccc;
+            transform: translateY(-2px);
+        }
+
+        /* [4. 상품 목록 섹션] */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            border-left: 5px solid var(--black);
+            padding-left: 15px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .product-card {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .product-card:hover { opacity: 0.8; }
+        .product-img {
+            width: 100%;
+            height: 300px;
+            background-color: #eee;
+            object-fit: cover;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        /* 임시 이미지 플레이스홀더 */
+        .product-img.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #aaa;
+            background: #f0f0f0;
+        }
+        .product-info h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .product-info p { font-weight: 700; color: #555; }
+
+        /* [5. 관리자 패널 (상품 업로드 시뮬레이션)] */
+        .admin-panel {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 50px;
+            border-radius: 8px;
+        }
+        .admin-panel h3 { margin-bottom: 15px; }
+        .input-group { margin-bottom: 10px; display: flex; gap: 10px; }
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            flex: 1;
+        }
+        .upload-btn {
+            background-color: var(--black);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* [6. 푸터] */
+        footer {
+            background-color: var(--black);
+            color: #555;
+            padding: 50px 5%;
+            margin-top: 100px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        footer p { margin-bottom: 10px; }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* 모바일 메뉴는 생략함 */
+            .logo { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="ONE & TWO Logo" onerror="this.src='https://via.placeholder.com/50x50?text=LOGO'">
+            <span>ONE & TWO</span>
+        </div>
+        <nav>
+            <a href="#">Shop</a>
+            <a href="#">Collection</a>
+            <a href="#">About</a>
+            <a href="#">Cart (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Designed for<br>the Next Step</h1>
+            <p>일상의 혁신, ONE & TWO가 제안하는 새로운 기준.</p>
+            <button class="btn" onclick="scrollToShop()">Shop Collection</button>
+        </div>
+    </section>
+
+    <div class="container" id="shop-section">
+        <h2 class="section-title">New Arrivals</h2>
+        
+        <div class="product-grid" id="productList">
+            <div class="product-card">
+                <div class="product-img placeholder">PRODUCT IMAGE</div>
+                <div class="product-info">
+                    <h3>Essential Hoodie (Black)</h3>
+                    <p>₩ 89,000</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder" style="background:#333; color:white;">PRODUCT IMAGE</div>
+                <div class="product-info">
+                    <h3>Innovation Cap</h3>
+                    <p>₩ 45,000</p>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img placeholder">PRODUCT IMAGE</div>
+                <div class="product-info">
+                    <h3>Next Step Socks</h3>
+                    <p>₩ 12,000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="admin-panel">
+            <h3>🛠️ Admin Mode: 상품 등록하기</h3>
+            <p style="font-size:0.8rem; color:#666; margin-bottom:10px;">(주의: 현재는 테스트용이라 새로고침하면 사라집니다)</p>
+            <div class="input-group">
+                <input type="text" id="pName" placeholder="상품명 (예: Logo T-shirt)">
+                <input type="text" id="pPrice" placeholder="가격 (예: ₩ 35,000)">
+            </div>
+            <button class="upload-btn" onclick="addProduct()">상품 올리기</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 ONE & TWO. All rights reserved.</p>
+        <p>Domain: oneandtwo25.com (Ready)</p>
+        <p>Instagram | Facebook | Youtube</p>
+    </footer>
+
+    <script>
+        // 스크롤 이동 기능
+        function scrollToShop() {
+            document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 상품 추가 기능 (자바스크립트)
+        function addProduct() {
+            const name = document.getElementById('pName').value;
+            const price = document.getElementById('pPrice').value;
+            const grid = document.getElementById('productList');
+
+            if(name === "" || price === "") {
+                alert("상품명과 가격을 입력해주세요 사장님!");
+                return;
+            }
+
+            // 새 상품 카드 HTML 생성
+            const newCard = document.createElement('div');
+            newCard.className = 'product-card';
+            newCard.innerHTML = `
+                <div class="product-img placeholder" style="background:#222; color:#fff;">NEW ITEM</div>
+                <div class="product-info">
+                    <h3>${name}</h3>
+                    <p>${price}</p>
+                </div>
+            `;
+
+            // 목록 맨 앞에 추가
+            grid.prepend(newCard);
+
+            // 입력창 초기화
+            document.getElementById('pName').value = '';
+            document.getElementById('pPrice').value = '';
+            
+            alert("상품이 성공적으로 등록되었습니다!");
+        }
+    </script>
+</body>
+</html>
